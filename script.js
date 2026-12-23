@@ -877,6 +877,101 @@
 
   /* ---------- Copy email ---------- */
 
+  function renderCalendar(calendar, { contributions, total }, cached) {
+    const grid = $(".calendar__grid", calendar);
+    const detail = $(".calendar__detail", calendar);
+    const month = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+    const date = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" });
+    const first = new Date(contributions[0].date).getUTCDay();
+    const weeks = Math.ceil((first + contributions.length) / 7);
+    grid.style.setProperty("--weeks", weeks);
+
+    function cell(text, column, row) {
+      const node = document.createElement("span");
+      node.textContent = text;
+      node.style.gridColumn = column;
+      node.style.gridRow = row;
+      grid.append(node);
+      return node;
+    }
+
+    ["Mon", "Wed", "Fri"].forEach((label, i) => cell(label, 1, 3 + i * 2));
+    let lastLabel = -3;
+    contributions.forEach(({ date: iso, count, level }, i) => {
+      const day = new Date(iso);
+      const week = Math.floor((first + i) / 7);
+      if ((!i || day.getUTCDate() === 1) && week < weeks - 1) {
+        const column = Math.max(week, lastLabel + 3);
+        cell(month.format(day), column + 2, 1);
+        lastLabel = column;
+      }
+      const square = cell("", week + 2, day.getUTCDay() + 2);
+      square.dataset.level = level;
+      square.title = count + (count === 1 ? " contribution on " : " contributions on ") + date.format(day);
+      square.addEventListener("pointerenter", () => { detail.textContent = square.title; });
+      square.addEventListener("click", () => { detail.textContent = square.title; });
+    });
+
+    const through = date.format(new Date(contributions.at(-1).date));
+    $("#github-title").textContent = total.lastYear.toLocaleString() + " contributions in the last year";
+    if (cached) detail.textContent = "Saved through " + through;
+    calendar.hidden = false;
+    const scroll = $(".calendar__scroll", calendar);
+    scroll.scrollLeft = scroll.scrollWidth;
+  }
+
+  async function loadCalendar(calendar) {
+    const key = "Wysi-Chel:contributions";
+    let saved;
+    try {
+      saved = JSON.parse(localStorage.getItem(key));
+    } catch {
+      // Private browsing may disable storage.
+    }
+    if (saved && Date.now() - saved.time < 900000) {
+      renderCalendar(calendar, saved.data, false);
+      return;
+    }
+    try {
+      const response = await fetch("https://github-contributions-api.jogruber.de/v4/Wysi-Chel?y=last", {
+        referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw new Error("Contribution feed unavailable");
+      const data = await response.json();
+      if (!data.contributions?.length || !Number.isFinite(data.total?.lastYear)) throw new Error("Invalid calendar");
+      renderCalendar(calendar, data, false);
+      try {
+        localStorage.setItem(key, JSON.stringify({ time: Date.now(), data }));
+      } catch {
+        // The calendar also works without a cache.
+      }
+    } catch {
+      if (saved) renderCalendar(calendar, saved.data, true);
+    }
+  }
+
+  const calendar = $("[data-calendar]");
+  if (calendar) loadCalendar(calendar);
+
+  const inquiry = $(".inquiry");
+  if (inquiry) {
+    const message = inquiry.elements.message;
+    message.addEventListener("input", () => message.setCustomValidity(""));
+    inquiry.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!message.value.trim()) {
+        message.setCustomValidity("Please describe your project.");
+        message.reportValidity();
+        return;
+      }
+      const fields = new FormData(inquiry);
+      const name = fields.get("name").trim();
+      const body = message.value.trim() + "\r\n\r\n" + name + "\r\n" + fields.get("email");
+      location.href = inquiry.action + "?subject=" + encodeURIComponent("Project inquiry from " + name)
+        + "&body=" + encodeURIComponent(body);
+    });
+  }
+
   $$("[data-copy]").forEach((button) => {
     button.addEventListener("click", async () => {
       const label = button.textContent;

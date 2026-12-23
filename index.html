@@ -131,6 +131,7 @@
                 A General Santos City-based photo editor, and web developer with a passion for
                 design, layout, and software development.
               </p>
+              <a class="availability" href="#contact">Available for freelance projects</a>
               <div class="link-row">
                 <a href="https://github.com/Wysi-Chel" target="_blank" rel="noreferrer">github ↗</a>
                 <a href="https://www.linkedin.com/in/rachelle-gadores-589840248/" target="_blank" rel="noreferrer">linkedin ↗</a>
@@ -171,12 +172,19 @@
             practical technology meet — combining visual craft, front-end thinking, photography, and hands-on
             technical support.
           </p>
+        </section>
+
+        <section class="section" id="services" aria-labelledby="services-title">
+          <div class="section-head">
+            <h2 class="section-title" id="services-title">what I do</h2>
+            <a class="section-link" href="#contact">discuss a project &#8594;</a>
+          </div>
           <div class="rows rows--hover">
-            <div class="row row--split"><span class="row__index">•</span><span class="row__title">Photo editing</span><span class="row__meta">Retouching, cleanup, tonal refinement</span></div>
-            <div class="row row--split"><span class="row__index">•</span><span class="row__title">Design &amp; layout</span><span class="row__meta">Editorial composition, visual hierarchy</span></div>
-            <div class="row row--split"><span class="row__index">•</span><span class="row__title">Web development</span><span class="row__meta">Responsive interfaces, browser apps</span></div>
-            <div class="row row--split"><span class="row__index">•</span><span class="row__title">Photography</span><span class="row__meta">Light, place, image-led storytelling</span></div>
-            <div class="row row--split"><span class="row__index">•</span><span class="row__title">IT technical support</span><span class="row__meta">Troubleshooting, maintenance, system care</span></div>
+            <a class="row row--split" href="projects.html#development"><span class="row__index" aria-hidden="true">&#8599;</span><span class="row__title">Web development</span><span class="row__meta">Responsive websites and tracking systems</span></a>
+            <a class="row row--split" href="projects.html#editing"><span class="row__index" aria-hidden="true">&#8599;</span><span class="row__title">Graphic design</span><span class="row__meta">Packaging, posters and print layouts</span></a>
+            <a class="row row--split" href="#editing"><span class="row__index" aria-hidden="true">&#8599;</span><span class="row__title">Photo editing</span><span class="row__meta">Portrait retouching and color correction</span></a>
+            <a class="row row--split" href="gallery.html"><span class="row__index" aria-hidden="true">&#8599;</span><span class="row__title">Photography</span><span class="row__meta">Landscapes and everyday scenes</span></a>
+            <a class="row row--split" href="work.html"><span class="row__index" aria-hidden="true">&#8599;</span><span class="row__title">IT support</span><span class="row__meta">Troubleshooting and equipment maintenance</span></a>
           </div>
         </section>
 
@@ -222,6 +230,22 @@
             </article>
           </div>
           <p class="deck-hint">select a side card to bring it forward · click a recording to zoom in</p>
+        </section>
+
+        <section class="section" id="github" aria-labelledby="github-title">
+          <div class="section-head">
+            <h2 class="section-title" id="github-title">GitHub activity</h2>
+            <a class="section-link" href="https://github.com/Wysi-Chel" target="_blank" rel="noreferrer">@Wysi-Chel &#8599;</a>
+          </div>
+          <figure class="calendar" data-calendar hidden>
+            <div class="calendar__scroll" tabindex="0" role="region" aria-label="GitHub contributions by day">
+              <div class="calendar__grid"></div>
+            </div>
+            <figcaption>
+              <span class="calendar__detail">Select a day for details</span>
+              <span class="calendar__key">Less <i></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> More</span>
+            </figcaption>
+          </figure>
         </section>
 
         <section class="section" id="editing" aria-labelledby="editing-title">
@@ -327,13 +351,19 @@
         <section class="contact" id="contact" aria-labelledby="contact-title">
           <p class="eyebrow">Get in touch</p>
           <h2 id="contact-title">say hello.</h2>
-          <p>For layout, image editing, development, or technical support work — drop a line.</p>
+          <p>Tell me what you need and when you need it.</p>
+          <form class="inquiry" action="mailto:chellegdrs@gmail.com" method="post" enctype="text/plain">
+            <label>Your name<input name="name" autocomplete="name" required maxlength="70" pattern=".*\S.*" /></label>
+            <label>Reply email<input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
+            <label>Project details<textarea name="message" rows="5" required maxlength="600"></textarea></label>
+            <button class="button" type="submit" aria-describedby="draft-help">Create email draft &#8599;</button>
+            <small id="draft-help">Review and send in your email app. If it doesn't open, use the address below.</small>
+          </form>
           <div class="copy-field">
             <span>chellegdrs@gmail.com</span>
             <button class="button" type="button" data-copy="chellegdrs@gmail.com">Copy</button>
           </div>
           <div class="actions">
-            <a class="button button--ghost" href="mailto:chellegdrs@gmail.com">Open mail app</a>
             <a class="button button--ghost" href="assets/live/profile/gadores-resume.pdf" download="gadores-resume.pdf" target="_blank">Download résumé</a>
           </div>
         </section>
