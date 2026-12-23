@@ -350,6 +350,32 @@
     observer.observe(grid);
   });
 
+  /* ---------- Interactive toolkit ---------- */
+
+  const skillNotes = {
+    adobe: "Adobe Creative Suite helps me retouch portraits, correct color and prepare artwork for print.",
+    canva: "In Canva, I adapt layouts for social posts, invitations and event announcements.",
+    figma: "I use Figma to plan screen layouts and test how people move between pages.",
+    javascript: "JavaScript powers this portfolio\u2019s image viewer, project filters and interactive toolkit.",
+    react: "With React, I build reusable interface components that update as people interact with them.",
+    php: "I use PHP to process forms, validate requests and connect web applications to databases.",
+    sql: "I use SQL to filter records, join related tables and summarize data for reports.",
+    typescript: "I use TypeScript to catch mismatches between the data a component expects and what it receives."
+  };
+
+  $$(".chips").forEach((group) => {
+    const buttons = $$("[data-skill]", group);
+    buttons.forEach((button) => {
+      const panel = document.getElementById(button.getAttribute("aria-controls"));
+      button.addEventListener("click", () => {
+        const open = button.getAttribute("aria-expanded") !== "true";
+        buttons.forEach((item) => item.setAttribute("aria-expanded", String(open && item === button)));
+        panel.hidden = !open;
+        if (open) $("p", panel).textContent = skillNotes[button.dataset.skill];
+      });
+    });
+  });
+
   /* ---------- Scroll reveal ---------- */
 
   // Content below the fold rises into place as it scrolls into view. Whatever is on screen at load

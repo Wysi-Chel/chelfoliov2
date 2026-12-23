@@ -792,29 +792,86 @@ a.row:hover,
 /* ---------- Chips + tags ---------- */
 
 .chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .55rem;
+}
+
+.chips--development {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+@media (max-width: 639px) {
+  .chips--development {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .chips--development .chip { grid-column: span 2; }
+  .chips--development .chip:nth-last-child(-n+2) { grid-column: span 3; }
 }
 
 .chip {
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.625rem;
+  justify-content: flex-start;
+  position: relative;
+  gap: .6rem;
+  padding: 1.2rem .4rem .95rem;
   border: 1px solid rgb(var(--g200));
-  border-radius: 6px;
-  background: rgb(var(--bg));
-  color: rgb(var(--g600));
-  font-size: 12px;
-  line-height: 1.5;
+  border-radius: .65rem;
+  color: rgb(var(--g700));
+  font-size: clamp(11px, 2vw, 13px);
+  line-height: 1.4;
+  text-wrap: balance;
+  transition: background-color .2s, border-color .2s;
 }
 
-.chip svg {
-  flex: none;
-  width: 13px;
-  height: 13px;
+.chip::after {
+  content: "+";
+  position: absolute;
+  top: .3rem;
+  right: .55rem;
+  color: rgb(var(--g500));
 }
+
+.chip[aria-expanded="true"]::after { content: "\2212"; }
+.chip[data-skill="adobe"] { --brand: #ff544c; }
+.chip[data-skill="canva"] { --brand: #00c4cc; }
+.chip[data-skill="figma"] { --brand: #a677ff; }
+.chip[data-skill="javascript"] { --brand: #f7df1e; }
+.chip[data-skill="react"] { --brand: #61dafb; }
+.chip[data-skill="php"] { --brand: #898ecb; }
+.chip[data-skill="sql"] { --brand: #f59e42; }
+.chip[data-skill="typescript"] { --brand: #438ee6; }
+
+.chip svg {
+  width: 2rem;
+  height: 2rem;
+  color: color-mix(in srgb, var(--brand) 78%, rgb(var(--ink)));
+  transition: transform .2s var(--ease);
+}
+
+.chip:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  border-color: color-mix(in srgb, var(--brand) 50%, rgb(var(--g300)));
+  background: color-mix(in srgb, var(--brand) 8%, rgb(var(--bg)));
+  color: rgb(var(--ink));
+}
+
+.chip:is(:hover, :focus-visible, [aria-expanded="true"]) svg {
+  transform: translateY(-2px) scale(1.12);
+}
+
+.skill-detail {
+  margin-top: .65rem;
+  padding: 1rem;
+  background: rgb(var(--g50));
+  border-radius: .65rem;
+  font-size: .85rem;
+  color: rgb(var(--g700));
+}
+
+.skill-detail p { margin-bottom: .65rem; }
 
 .tag {
   display: inline-flex;
