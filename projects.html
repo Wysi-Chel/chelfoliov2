@@ -168,6 +168,22 @@
             </article>
           </div>
 
+          <h3 class="subhead">Project case studies</h3>
+          <details class="study">
+            <summary>Finance Hub / From lunch receipt to remaining budget</summary>
+            <p><strong>Problem</strong> A purchase is easy to forget if logging it means filling out a long form. The next question is how much is left to spend.</p>
+            <p><strong>Design decision</strong> I paired plain-language entry with a balance view. Searchable history lets users check a purchase later without scrolling through every transaction.</p>
+            <p><strong>Walkthrough</strong> Log lunch, check the updated balance, then search for lunch in History to verify the entry.</p>
+            <a class="section-link" href="assets/live/projects/video/finance-hub.mp4">Watch the demo &#8599;</a>
+          </details>
+          <details class="study">
+            <summary>System Monitoring / From summary to support ticket</summary>
+            <p><strong>Problem</strong> IT staff need an overview of daily transactions and a way to check individual support tickets and access requests.</p>
+            <p><strong>Design decision</strong> I separated the transaction summary from the detailed queues. Staff can start with the overview and choose the queue that matches the request.</p>
+            <p><strong>Walkthrough</strong> Open the transaction form, review the summary, then compare support tickets and access requests using sample records.</p>
+            <a class="section-link" href="assets/live/projects/video/it-monitoring.mp4">Watch the demo &#8599;</a>
+          </details>
+
           <p class="subhead">More development work</p>
           <div class="project-grid project-grid--3" data-card-motion>
             <article class="project project--motion">
@@ -256,8 +272,18 @@
             <h2 id="editing-title">Photo editing, apparel &amp; graphic design</h2>
           </div>
 
+          <div class="filters design-filters" data-filters="designs" role="group" aria-label="Filter graphic designs">
+            <button class="filter" type="button" data-filter="all" aria-pressed="true">All designs</button>
+            <button class="filter" type="button" data-filter="images" aria-pressed="false">Image editing</button>
+            <button class="filter" type="button" data-filter="apparel" aria-pressed="false">Apparel</button>
+            <button class="filter" type="button" data-filter="social" aria-pressed="false">Social graphics</button>
+            <button class="filter" type="button" data-filter="packaging" aria-pressed="false">Packaging</button>
+            <button class="filter" type="button" data-filter="posters" aria-pressed="false">Posters</button>
+            <button class="filter" type="button" data-filter="print" aria-pressed="false">Invitations</button>
+            <button class="filter" type="button" data-filter="calendars" aria-pressed="false">Calendars</button>
+          </div>
           <div class="project-grid">
-            <article class="project project--wide project--split">
+            <article data-group="designs" data-category="images" class="project project--wide project--split">
               <div class="compare">
                 <img src="assets/img/editing/retouch-before.webp" alt="Portrait before retouching" width="480" height="630" loading="lazy" />
                 <img class="compare__after" src="assets/img/editing/retouch-after.webp" alt="The same portrait after retouching" width="480" height="630" loading="lazy" />
@@ -276,7 +302,7 @@
               </div>
             </article>
 
-            <article class="project project--wide">
+            <article data-group="designs" data-category="images" class="project project--wide">
               <div class="set set--4">
                 <button class="shot" type="button" data-lightbox-item="generation" data-full="assets/img/editing/editing-portfolio-harbor-goods-full.webp" data-original="assets/live/projects/editing-portfolio/harbor-goods.jpg" data-title="Harbor Goods" data-meta="Brand placement · Image generation and editing">
                   <img src="assets/img/editing/editing-portfolio-harbor-goods-640.webp" alt="Harbor Goods tote bag lifestyle brand edit" width="640" height="800" loading="lazy" /><span class="shot__num"></span>
@@ -297,7 +323,7 @@
               </div>
             </article>
 
-            <article class="project">
+            <article data-group="designs" data-category="apparel" class="project">
               <div class="set">
                 <button class="shot shot--tall" type="button" data-lightbox-item="it-apparel" data-full="assets/img/editing/it-support-apparel-front-full.webp" data-original="assets/live/projects/it-support-apparel/front.jpg" data-title="IT Support Polo — Front" data-meta="Front mockup · IT Support Apparel Design">
                   <img src="assets/img/editing/it-support-apparel-front-640.webp" alt="Front view of a white and teal IT support polo design" width="640" height="960" loading="lazy" /><span class="shot__num">front</span>
@@ -312,7 +338,7 @@
               </div>
             </article>
 
-            <article class="project">
+            <article data-group="designs" data-category="apparel" class="project">
               <div class="set">
                 <button class="shot shot--tall" type="button" data-lightbox-item="ralliart" data-full="assets/img/editing/ralliart-apparel-front-full.webp" data-original="assets/live/projects/ralliart-apparel/front.jpg" data-title="Ralliart Polo — Front" data-meta="Front mockup · Ralliart Apparel Design">
                   <img src="assets/img/editing/ralliart-apparel-front-640.webp" alt="Front view of a black Ralliart motorsport polo design" width="640" height="853" loading="lazy" /><span class="shot__num">front</span>
@@ -327,7 +353,7 @@
               </div>
             </article>
 
-            <article class="project project--wide project--split">
+            <article data-group="designs" data-category="social" class="project project--wide project--split">
               <button class="shot shot--wide" type="button" data-lightbox-item="thumbnail" data-full="assets/img/editing/thumbnail-full.webp" data-original="assets/live/projects/mock.webp" data-title="Sample YouTube Thumbnail" data-meta="Design study · Thumbnail">
                 <img src="assets/img/editing/thumbnail-800.webp" alt="YouTube thumbnail design study for a haunted house video" width="800" height="533" loading="lazy" />
               </button>
@@ -337,7 +363,7 @@
               </div>
             </article>
 
-            <article class="project project--wide">
+            <article data-group="designs" data-category="packaging" class="project project--wide">
               <div class="shots samples-3">
                 <button class="shot sample-shot" type="button" data-lightbox-item="labels" data-full="assets/live/projects/samples/labels-1.png" data-original="assets/live/projects/samples/labels-1.png" data-title="Rian&#x27;s Chili Garlic &amp; Chicken Pastil" data-meta="Packaging">
                   <img src="assets/img/samples/labels-1.webp" alt="Rian&#x27;s Chili Garlic &amp; Chicken Pastil &#183; Packaging 1 of 6" width="560" height="467" loading="lazy" />
@@ -363,7 +389,7 @@
                 <h3 class="card-title">Rian&#x27;s Chili Garlic &amp; Chicken Pastil</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="posters" class="project project--wide">
                 <button class="shot sample-shot" type="button" data-lightbox-item="pastil" data-full="assets/live/projects/samples/pastil-1.png" data-original="assets/live/projects/samples/pastil-1.png" data-title="Chicken Pastil" data-meta="Food poster">
                   <img src="assets/img/samples/pastil-1.webp" alt="Chicken Pastil &#183; Food poster" width="960" height="679" loading="lazy" />
                 </button>
@@ -372,7 +398,7 @@
                 <h3 class="card-title">Chicken Pastil</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="posters" class="project project--wide">
                 <button class="shot sample-shot" type="button" data-lightbox-item="party" data-full="assets/live/projects/samples/party-1.png" data-original="assets/live/projects/samples/party-1.png" data-title="Year End Party" data-meta="Event poster">
                   <img src="assets/img/samples/party-1.webp" alt="Year End Party &#183; Event poster" width="960" height="720" loading="lazy" />
                 </button>
@@ -381,7 +407,7 @@
                 <h3 class="card-title">Year End Party</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="print" class="project project--wide">
                 <button class="shot sample-shot" type="button" data-lightbox-item="wedding" data-full="assets/live/projects/samples/wedding-1.png" data-original="assets/live/projects/samples/wedding-1.png" data-title="Rheil &amp; Queenie" data-meta="Wedding invitation">
                   <img src="assets/img/samples/wedding-1.webp" alt="Rheil &amp; Queenie &#183; Wedding invitation" width="960" height="679" loading="lazy" />
                 </button>
@@ -390,7 +416,7 @@
                 <h3 class="card-title">Rheil &amp; Queenie</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="social" class="project project--wide">
               <div class="shots samples-2">
                 <button class="shot sample-shot" type="button" data-lightbox-item="recognition" data-full="assets/live/projects/samples/recognition-1.png" data-original="assets/live/projects/samples/recognition-1.png" data-title="Graduation &amp; Employee Recognition" data-meta="Announcement and certificate">
                   <img src="assets/img/samples/recognition-1.webp" alt="Graduation &amp; Employee Recognition &#183; Announcement and certificate 1 of 2" width="560" height="315" loading="lazy" />
@@ -404,7 +430,7 @@
                 <h3 class="card-title">Graduation &amp; Employee Recognition</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="social" class="project project--wide">
               <div class="shots samples-3">
                 <button class="shot sample-shot" type="button" data-lightbox-item="printing" data-full="assets/live/projects/samples/printing-1.png" data-original="assets/live/projects/samples/printing-1.png" data-title="Print Orders &amp; Thank You Cards" data-meta="Social posts">
                   <img src="assets/img/samples/printing-1.webp" alt="Print Orders &amp; Thank You Cards &#183; Social posts 1 of 3" width="560" height="469" loading="lazy" />
@@ -421,7 +447,7 @@
                 <h3 class="card-title">Print Orders &amp; Thank You Cards</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="calendars" class="project project--wide">
               <div class="shots samples-3">
                 <button class="shot sample-shot" type="button" data-lightbox-item="print-calendar" data-full="assets/live/projects/samples/print-calendar-1.png" data-original="assets/live/projects/samples/print-calendar-1.png" data-title="Printing Services" data-meta="Calendar">
                   <img src="assets/img/samples/print-calendar-1.webp" alt="Printing Services &#183; Calendar 1 of 6" width="560" height="856" loading="lazy" />
@@ -447,7 +473,7 @@
                 <h3 class="card-title">Printing Services</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="calendars" class="project project--wide">
               <div class="shots samples-3">
                 <button class="shot sample-shot" type="button" data-lightbox-item="purple-calendar" data-full="assets/live/projects/samples/purple-calendar-1.png" data-original="assets/live/projects/samples/purple-calendar-1.png" data-title="Purple &amp; White" data-meta="Calendar">
                   <img src="assets/img/samples/purple-calendar-1.webp" alt="Purple &amp; White &#183; Calendar 1 of 6" width="560" height="792" loading="lazy" />
@@ -473,7 +499,7 @@
                 <h3 class="card-title">Purple &amp; White</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="calendars" class="project project--wide">
               <div class="shots samples-3">
                 <button class="shot sample-shot" type="button" data-lightbox-item="red-calendar" data-full="assets/live/projects/samples/red-calendar-1.png" data-original="assets/live/projects/samples/red-calendar-1.png" data-title="Sawsawan" data-meta="Calendar">
                   <img src="assets/img/samples/red-calendar-1.webp" alt="Sawsawan &#183; Calendar 1 of 6" width="560" height="792" loading="lazy" />
@@ -499,7 +525,7 @@
                 <h3 class="card-title">Sawsawan</h3>
               </div>
             </article>
-            <article class="project project--wide">
+            <article data-group="designs" data-category="calendars" class="project project--wide">
               <div class="shots samples-3">
                 <button class="shot sample-shot" type="button" data-lightbox-item="pink-calendar" data-full="assets/live/projects/samples/pink-calendar-1.png" data-original="assets/live/projects/samples/pink-calendar-1.png" data-title="Pink &amp; Blue" data-meta="Calendar">
                   <img src="assets/img/samples/pink-calendar-1.webp" alt="Pink &amp; Blue &#183; Calendar 1 of 6" width="560" height="792" loading="lazy" />
