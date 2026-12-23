@@ -12,7 +12,7 @@ reach the relevant work in one click (sidebar “Tracks”, home sections 02 and
 
 - `index.html` — hero, at-a-glance stats, about, featured development deck, image editing (before/after
   slider + generation set), experience and toolkit, education, photography preview, contact
-- `projects.html` — all fourteen projects, filterable by track. Expense Tracker, Car Rental Website, and
+- `projects.html` — all 24 projects, filterable by track. Expense Tracker, Car Rental Website, and
   System Monitoring are featured in an animated deck
 - `work.html` — full career timeline with role descriptions
 - `gallery.html` — filterable 13-frame photography archive
