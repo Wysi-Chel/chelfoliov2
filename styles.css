@@ -1245,6 +1245,26 @@ a.row:hover,
   transition: transform 0.6s var(--ease), opacity 0.3s;
 }
 
+.shots.samples-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.sample-shot {
+  aspect-ratio: auto;
+}
+
+.sample-shot img {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 540px) {
+  .shots.samples-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .shot:hover img {
   transform: scale(1.04);
 }
